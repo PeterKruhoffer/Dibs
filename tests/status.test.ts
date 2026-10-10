@@ -1,5 +1,5 @@
-import { expect, test } from "bun:test";
 import { Effect } from "effect";
+import { expect, test } from "vite-plus/test";
 import { readStatus } from "../src/server/status";
 
 test("status identifies Dibs and reports the current server time", async () => {

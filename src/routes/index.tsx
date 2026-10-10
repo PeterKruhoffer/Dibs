@@ -4,9 +4,7 @@ import { Effect } from "effect";
 import { useState } from "react";
 import { readStatus } from "../server/status";
 
-const getStatus = createServerFn({ method: "GET" }).handler(() =>
-  Effect.runPromise(readStatus),
-);
+const getStatus = createServerFn({ method: "GET" }).handler(() => Effect.runPromise(readStatus));
 
 export const Route = createFileRoute("/")({
   loader: () => getStatus(),
@@ -44,8 +42,8 @@ function Home() {
           what comes next.
         </h1>
         <p className="description">
-          The project is running. Start with a route, put server logic in
-          Effect, and deploy to Cloudflare when you&apos;re ready.
+          The project is running. Start with a route, put server logic in Effect, and deploy to
+          Cloudflare when you&apos;re ready.
         </p>
       </section>
 
@@ -57,10 +55,7 @@ function Home() {
           </p>
           <p className="status-detail" aria-live="polite">
             Effect returned <code>{status.status}</code> at{" "}
-            <time dateTime={status.checkedAt}>
-              {status.checkedAt.slice(11, 19)} UTC
-            </time>
-            .
+            <time dateTime={status.checkedAt}>{status.checkedAt.slice(11, 19)} UTC</time>.
           </p>
         </div>
         <button type="button" onClick={checkAgain} disabled={checking}>

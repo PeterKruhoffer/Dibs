@@ -4,24 +4,24 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-export PATH="$HOME/.bun/bin:$PATH"
-bun_version="1.4.3"
-if ! command -v bun >/dev/null 2>&1 || [[ "$(bun --version)" != "$bun_version" ]]; then
-  echo "Installing Bun $bun_version"
-  curl -fsSL https://bun.sh/install | bash -s "bun-v$bun_version"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v pnpm >/dev/null 2>&1; then
+  npm install --global --prefix "$HOME/.local" --ignore-scripts pnpm@12.11.1
 fi
+# pnpm selects the exact packageManager version from package.json.
+[[ "$(pnpm --version)" == "12.11.1" ]]
 
 # Amp and supervised services start in separate login shells.
-profile_marker="# Dibs pinned Bun"
+profile_marker="# Dibs package tools"
 if ! grep -Fqx "$profile_marker" "$HOME/.bash_profile" 2>/dev/null; then
   cat >> "$HOME/.bash_profile" <<EOF
 
 $profile_marker
 if [[ "\$PWD" == "$repo_root" || "\$PWD" == "$repo_root/"* ]]; then
-  export PATH="\$HOME/.bun/bin:\$PATH"
+  export PATH="\$HOME/.local/bin:\$PATH"
 fi
 EOF
 fi
 
 echo "Installing locked dependencies"
-time bun install --frozen-lockfile
+time pnpm install --frozen-lockfile
