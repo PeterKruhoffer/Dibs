@@ -1,0 +1,8 @@
+services:
+  web:
+    command: bun run dev --host 0.0.0.0 --port "$PORT" --strictPort
+    port: 3000
+    health: /api/health
+    portal:
+      title: Dibs
+      description: TanStack Start development preview. No Cloudflare login required.
