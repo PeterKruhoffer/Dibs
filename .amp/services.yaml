@@ -1,8 +1,8 @@
 services:
   web:
-    command: pnpm dev --host 0.0.0.0 --port "$PORT" --strictPort
+    command: DIBS_DEMO_MODE=true pnpm dev --host 0.0.0.0 --port "$PORT" --strictPort
     port: 3000
     health: /api/health
     portal:
       title: Dibs
-      description: TanStack Start development preview. No Cloudflare login required.
+      description: Isolated staff demo. Nonpersistent example data, no live Outlook connection.

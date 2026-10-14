@@ -7,7 +7,11 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Dibs" },
-      { name: "description", content: "The starting point for Dibs." },
+      {
+        name: "description",
+        content:
+          "Dibs staff workspace. Manage bookings, team availability, and calendar connections.",
+      },
     ],
     links: [{ rel: "stylesheet", href: stylesheet }],
   }),
